@@ -7,7 +7,7 @@ Página de login (portal cativo) customizada para o iPortal do DM-AP (Datacom), 
 No AP, baixe o pacote direto via HTTPS e ative como page-suite:
 
 ```
-copy https://raw.githubusercontent.com/engaplic/dm-ap-hotspot/main/hotspot.zip flash:/portal/zip/hotspot.zip
+copy https://raw.githubusercontent.com/engaplic/dm-ap-hotspot/master/hotspot.zip flash:/portal/zip/hotspot.zip
 ```
 
 ```
