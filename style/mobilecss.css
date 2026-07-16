@@ -1,0 +1,164 @@
+@charset "gbk";
+body {
+	margin: 0px;
+	font-size:12px;
+	text-align:center;
+	background:url(loginbg.jpg) repeat-x #fff;
+	font-family:Arial, Helvetica, sans-serif;
+	color:#082e68;
+}
+ul {
+	padding:0px;
+	margin:0px;
+	list-style:none;
+}
+a {
+	color:#006699;
+	float: left;
+}
+a.hover {
+	color:#4040ff ;
+}
+strong {
+	color:#006699;
+	font-size: 15px;
+}
+.td_right {
+	width:40%;
+}
+.table1 {
+	table-layout: fixed;
+}
+.table1 td {
+	word-break: break-all;
+	word-wrap:break-word;
+}
+
+.protal_butt{
+	background:#ECF0FB; 
+	color:#333; 
+	text-align:center;
+    border:1px solid #adadad;
+    padding:6px 12px;
+    font-size:13px
+}
+/*输入框的类*/
+.SLoginInput {
+	color: #666666;
+	border: 1px solid #B7B6B6;
+	margin-bottom: 6px;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	background-color: #FFFFFF;
+	padding-top: 3px;
+	height: 20px;
+	padding-bottom: 3px;
+}
+
+/*尝试居中显示版本*/
+/*一层*/
+#alldiv {
+	max-width:240px;
+	width :auto !important;
+	width:auto;
+	margin:0 auto;
+	/*border:1px solid black;*/
+}
+/* 二层*/
+.logo {
+	text-align:center;
+	padding:5px 0;
+	margin-bottom:10px;
+}
+/* 二层*/
+.loginbg {
+	margin:0 auto;	 
+	width:240px;
+	height:300px;
+	/*border:1px solid green;*/
+}
+/*三层*/
+.login_table {
+	position:relative;
+    top:80px;
+    left:20px;
+/*	border:1px solid red;*/
+	width:220px;
+}
+.login_table1 {
+	position:relative;
+    top:30px;
+    left:10px;
+    *left:-4px;
+	width:220px;
+}
+.switchlan {
+	float:right;
+	margin-right:10px;
+	margin-top:10px;
+	display : inline;
+	/*border:1px solid blue;*/
+}
+.button {
+	float:left;
+	margin-top:85px;
+	padding-left:0px;
+	margin-left:-30px;
+}
+
+/*锐捷链接*/
+.shadow {
+	text-align:center;
+	margin:30px auto 0 auto;
+	width:210px;
+	/*border:1px solid red;*/
+}
+
+/*在线页面*/
+/*成功内容显示*/
+.success {
+    position:relative;
+    top:30px;
+    left:30px;
+	/*border:1px solid red;*/
+}
+/*按钮*/
+.successbutton {
+	position:relative;
+    top:30px;
+	width:240px;
+	/*border:1px solid red;*/
+}
+/*用户信息显示*/
+.userinfo {
+	position:relative;
+    top:50px;
+	width:240px;
+	/*border:1px solid red;*/
+}
+.addMessage {
+	margin:10px auto 0 auto;
+	/*border:1px solid red;*/
+}
+/*下线页面*/
+/*成功信息*/
+.offlineinfo {
+	position:relative;
+    top:60px;
+	width:240px;
+	/*border:1px solid red;*/
+}
+.enofflineinfo {
+    position:relative;
+    top:60px;
+    left:10px;
+	width:240px;
+	/*border:1px solid red;*/
+}
+/*在线时间长*/
+.offlinetime {
+	position:relative;
+    top:100px;
+	width:240px;
+	/*border:1px solid red;*/
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Conectado</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="pragma" content="no-cache">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style/apple.css">
+<script>window.history.forward();</script>
+</head>
+<body onload="initPage()">
+<div class="wrap">
+  <div class="card">
+    <div class="icon success">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 13L9.5 17.5L19 7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Conectado</h1>
+    <p class="subtitle" id="availtime">Você está online.</p>
+
+    <div class="info">
+      <div class="info-row"><span>Usuário</span><strong id="username">—</strong></div>
+      <div class="info-row"><span>Endereço IP</span><strong id="userip">—</strong></div>
+      <div class="info-row"><span>Endereço MAC</span><strong id="usermac">—</strong></div>
+      <div class="info-row"><span>Rede</span><strong id="ssid">—</strong></div>
+      <div class="info-row"><span>Tempo conectado</span><strong id="timeused">00:00:00</strong></div>
+    </div>
+    <input type="hidden" id="usedtime" value="0">
+
+    <form name="form2" id="form2" method="post" action="./offline.htm">
+      <input type="hidden" name="signname" value="Red-Giant">
+      <button type="button" class="btn secondary" onclick="doLogout()">Desconectar</button>
+    </form>
+  </div>
+  <p class="footer">Conexão Wi-Fi segura</p>
+</div>
+
+<script>
+var startMs = Date.now();
+
+function pad(n) { return n < 10 ? "0" + n : n; }
+
+function tick() {
+  var base = parseInt(document.getElementById("usedtime").value) || 0;
+  var elapsed = base + (Date.now() - startMs);
+  var s = Math.floor(elapsed / 1000);
+  var h = Math.floor(s / 3600); s %= 3600;
+  var m = Math.floor(s / 60); s %= 60;
+  document.getElementById("timeused").textContent = pad(h) + ":" + pad(m) + ":" + pad(s);
+}
+
+function doLogout() {
+  document.getElementById("form2").action = "./offline.htm" + location.search;
+  document.getElementById("form2").submit();
+}
+
+function initPage() {
+  var s = document.createElement("script");
+  s.src = "getonlineinfo" + location.search;
+  document.getElementById("availtime").appendChild(s);
+  setInterval(tick, 1000);
+  tick();
+}
+</script>
+</body>
+</html>

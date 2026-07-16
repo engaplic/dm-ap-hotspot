@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Conectar à rede</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="pragma" content="no-cache">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style/apple.css">
+</head>
+<body onload="initPage()">
+<div class="wrap">
+  <div class="card">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 18.5C12.69 18.5 13.25 17.94 13.25 17.25C13.25 16.56 12.69 16 12 16C11.31 16 10.75 16.56 10.75 17.25C10.75 17.94 11.31 18.5 12 18.5Z" fill="white"/>
+        <path d="M8.5 14.5C10.43 12.83 13.57 12.83 15.5 14.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M5.5 11C9.36 7.83 14.64 7.83 18.5 11" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M2.5 7.5C8.02 2.83 15.98 2.83 21.5 7.5" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <h1>Bem-vindo</h1>
+    <p class="subtitle">Entre com suas credenciais para acessar a internet</p>
+
+    <div id="errormsg" class="error"></div>
+
+    <form id="loginForm" name="loginForm1" method="post" action="./login.htm" onsubmit="return validate()">
+      <div class="field">
+        <label for="username">Usuário</label>
+        <input type="text" id="username" name="username" maxlength="63" autocomplete="username" autocapitalize="off" autocorrect="off">
+      </div>
+      <div class="field">
+        <label for="password">Senha</label>
+        <input type="password" id="password" name="password" maxlength="128" autocomplete="current-password">
+      </div>
+      <label class="remember">
+        <input type="checkbox" id="remember">
+        Lembrar meus dados neste dispositivo
+      </label>
+      <input type="hidden" name="lang" id="lan" value="2">
+      <input type="hidden" name="signname" value="Red-Giant">
+      <button type="submit" class="btn" id="loginButton">Entrar</button>
+    </form>
+  </div>
+  <p class="footer">Conexão Wi-Fi segura</p>
+</div>
+
+<script>
+function setCookie(name, value, days) {
+  var d = new Date();
+  d.setTime(d.getTime() + days * 24 * 3600 * 1000);
+  document.cookie = name + "=" + encodeURIComponent(value) + ";expires=" + d.toGMTString() + ";path=/";
+}
+function getCookie(name) {
+  var m = document.cookie.match(new RegExp("(^| )" + name + "=([^;]*)(;|$)"));
+  return m ? decodeURIComponent(m[2]) : "";
+}
+function delCookie(name) {
+  document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+}
+
+function validate() {
+  var u = document.getElementById("username").value;
+  if (u === "") {
+    document.getElementById("errormsg").textContent = "Informe seu usuário.";
+    document.getElementById("username").focus();
+    return false;
+  }
+  if (document.getElementById("remember").checked) {
+    setCookie("defaultusername", u, 14);
+    setCookie("defaultpassword", document.getElementById("password").value, 14);
+  } else {
+    delCookie("defaultusername");
+    delCookie("defaultpassword");
+  }
+  document.getElementById("loginForm").action = "./login.htm" + location.search;
+  return true;
+}
+
+function initPage() {
+  var savedUser = getCookie("defaultusername");
+  var savedPass = getCookie("defaultpassword");
+  if (savedUser) {
+    document.getElementById("username").value = savedUser;
+    document.getElementById("password").value = savedPass;
+    document.getElementById("remember").checked = true;
+  }
+  var s = document.createElement("script");
+  s.src = "errormessage" + location.search;
+  document.getElementById("errormsg").appendChild(s);
+}
+</script>
+</body>
+</html>

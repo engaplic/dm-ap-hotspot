@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Desconectado</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="pragma" content="no-cache">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style/apple.css">
+</head>
+<body onload="initPage()">
+<div class="wrap">
+  <div class="card">
+    <div class="icon muted">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5.5 11C9.36 7.83 14.64 7.83 18.5 11" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M8.5 14.5C10.43 12.83 13.57 12.83 15.5 14.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M12 18.5C12.69 18.5 13.25 17.94 13.25 17.25C13.25 16.56 12.69 16 12 16C11.31 16 10.75 16.56 10.75 17.25C10.75 17.94 11.31 18.5 12 18.5Z" fill="white"/>
+        <path d="M3 3L21 21" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>Desconectado</h1>
+    <p class="subtitle">Sua sessão foi encerrada com sucesso.</p>
+
+    <div class="info">
+      <div class="info-row"><span>Tempo de uso</span><strong id="timeused">—</strong></div>
+    </div>
+
+    <a class="btn" href="./login.htm">Conectar novamente</a>
+  </div>
+  <p class="footer">Conexão Wi-Fi segura</p>
+</div>
+
+<script>
+function initPage() {
+  var s = document.createElement("script");
+  s.src = "getofflineinfo" + location.search;
+  document.getElementById("timeused").appendChild(s);
+}
+</script>
+</body>
+</html>

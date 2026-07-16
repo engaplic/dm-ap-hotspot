@@ -1,0 +1,281 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+        <title></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=gbk">
+		<link href="style/mobilecss.css" rel="stylesheet" type="text/css" />
+		<meta name="viewport" content="width=device-width; initial-scale=1.0;  minimum-scale=1.0; maximum-scale=1.0"/>
+		<meta http-equiv="pragma" content="no-cache">
+		<meta name="MobileOptimized" content="240"/>
+        <script type="text/javascript">window.history.forward();</script>
+		<script   language="javascript">
+		var lan=0;
+		var resource = new Array(
+		['wlcath','页面信息过期 请输入用户并点击下线','Page information expired,Please type user information and click on the logout'],
+		['name','用户名','Username'],
+		['pass','密码','Password'],
+		['ggtxt','您当前使用的下线页面信息已经过期，请在浏览器的收藏夹中清除该收藏页面并在下次上线成功时重新收藏下线页面。','You use the current referral page information has expired, please in the browser\'s favorites removed in the collection page and in the online success next time again when page collection referrals.'],//公告信息或者其他信息
+		['gglabel','<hr/>提示：','<hr/>Tip:'],
+		['','','']);
+
+		function getBrowserLan() {		
+			if(lan == 0) {
+				var language = window.navigator.language;
+				if(!language) {
+					language = window.navigator.browserLanguage;
+				}
+				language=language.toLowerCase();
+				if(language=="zh-cn") {
+					return 1;
+				} else {
+					return 2;
+				}
+			}
+			return lan;
+		}
+
+		function chtoen() {
+			if(lan == 1) {
+				lan=2;
+			} else {
+				lan =1;
+			}
+			delCookie('defaultlan');
+			setCookie('defaultlan',lan,14);
+			init();
+		}
+
+		function init() {
+			if(typeof(resource)!="undefined") {
+				for(var i=0;i<resource.length;i++) {
+					if(resource[i][0]!=="") {
+						var subres=resource[i][0].split(";");
+						for(var j=0;j<subres.length;j++) {
+							if(resource[i][lan] != "") {
+								document.getElementById(subres[j]).innerHTML = resource[i][lan];
+							}
+						}
+					}
+				}
+				document.getElementById("lan").value=lan;
+			}
+			if(lan == 1) {
+				document.title="Web认证下线页面";
+				document.getElementById("btn1").innerHTML="English";
+				document.getElementById("offlineButton").value="下线";
+							document.getElementById("cancelButton").value="取消";
+				//显示背景图
+				document.getElementById("loginBackgound").className="loginbg"
+				//document.getElementById("titleImg").src="style/logo_mobile.png"
+				//document.getElementById("rem").className="rem"
+			} else {
+	    document.title="Web authentication offline page";
+				document.getElementById("btn1").innerHTML="中文";
+				document.getElementById("offlineButton").value="logout";
+				document.getElementById("cancelButton").value="Cancel";
+				//显示背景图 XXX 填写英文类XXX
+				document.getElementById("loginBackgound").className="loginbg"
+				//document.getElementById("titleImg").src="style/logo_mobile.png"
+				//document.getElementById("rem").className="enrem"
+			}
+		}
+
+		function load_bg() {
+			document.body.style.background = 'url(style/loginbg_mobile.gif'+ location.search + ')  repeat-x';
+		}
+
+		function initWeb() {
+			//lan=getCookie("defaultlan");
+				 lan=2;
+			if(lan==1||lan==2) {
+			} else {
+				lan=getBrowserLan();
+			}
+			var username1=getCookie('defaultusername');
+			document.getElementById("username").value = username1;
+			var password1=getCookie('defaultpassword');
+			document.getElementById("password").value= password1;
+			load_bg();
+			init();
+			document.getElementById("lan").value = lan;
+			document.getElementById("divnone").style.display='block';
+			pdgetBrowserType();
+		}
+
+		//获取浏览器类型
+		function getBrowserType() {
+			var browserName = navigator.userAgent.toLowerCase();
+			Sys = {
+				version: (browserName.match(/.+(?:rv|it|ra|ie)[\/: ]([\d.]+)/) || [0, '0'])[1],
+				safari: /webkit/i.test(browserName) && !this.chrome,
+				opera: /opera/i.test(browserName),
+				firefox:/firefox/i.test(browserName),
+				ie: /msie/i.test(browserName) && !/opera/.test(browserName),
+				mozilla: /mozilla/i.test(browserName) && !/(compatible|webkit)/.test(browserName) && !this.chrome,
+				chrome: /chrome/i.test(browserName) && /webkit/i.test(browserName) && /mozilla/i.test(browserName)
+			}
+	if(Sys.ie)return 'ie';
+	if(Sys.firefox)return 'firefox';
+	if(Sys.chrome)return 'chrome';
+	if(Sys.opera)return 'opera';
+	if(Sys.safari)return "safari";
+			return 'others';
+		}
+
+		function pdgetBrowserType() {
+			var browtype=getBrowserType();
+			if (window.innerHeight) {
+				winHeight = window.innerHeight;
+			} else if ((document.body) && (document.body.clientHeight)) {
+				winHeight = document.body.clientHeight;
+			}
+			if(browtype=="ie" ||browtype=="other") {
+				//document.getElementById("footheight").setAttribute("height",winHeight*0.51);
+			} else {
+			   //document.getElementById("footheight").setAttribute("height",window.screen.availHeight*0.5);
+			}
+		}
+
+		function setCookie(name,value,time) {
+			if(time==null) {
+				document.cookie = name + "="+ escape (value);
+			} else {
+				var time1 = time * 24 *3600*1000;
+				var exp = new Date();
+				exp.setTime(exp.getTime()+time1);
+				document.cookie = name + "=" + escape(value) + ";expires=" + exp.toGMTString();
+			}
+		}
+
+		function getCookie(name) {
+			var arr,reg=new RegExp("(^| )"+name+"=([^;]*)(;|$)");
+			if (arr = document.cookie.match(reg)) {
+				return unescape(arr[2]);
+			} else {
+				return '';
+			}
+		}
+
+		//删除cookies
+		function delCookie(name) {
+			var exp = new Date();
+			exp.setTime(exp.getTime() - 1);
+			var cval = getCookie(name);
+			if (cval != null) {
+				document.cookie = name + "="+cval+";expires="+exp.toGMTString();
+			}
+		}
+
+		function canclecook() {
+			delCookie('defaultusername');
+			delCookie('defaultpassword');
+			document.getElementById("username").value = "";
+			document.getElementById("password").value= "";
+		}
+		/*下线*/
+		function offline(){
+			var confirm_explain = "确定要下线？";
+			if(lan == 2) {
+				confirm_explain = "Confirm to go offline?"
+			} else {
+				confirm_explain = "确定要下线？";
+			}
+			if (confirm(confirm_explain)) {
+			
+				document.form2.action = "./offline_checked.htm"+location.search;
+				document.form2.submit();
+				window.onbeforeunload = null;
+				window.onunload = null;
+				return true;
+			}
+			return false;
+		}
+
+		/*关闭窗口*/
+		function cancel(){
+		   window.close();
+		}
+	</script>
+	</head>
+	<body  text="#000000" align="left" onload="initWeb()">
+		<div id="divnone" style="display:none">
+			<div id="alldiv">
+				<!--显示标题头-->
+				<div class="logo">
+					<!--img id="titleImg" alt="" width="227" height="51"/-->
+				</div>
+				<!--登录背景-->
+				<div  id="loginBackgound">
+					<form name="form2" method="post" id="form2" action="./offline_checked.htm"  align="center" >
+						<div class="mobile" id="mobile" style="font-family: '宋体'; font-size:20px ">
+						</div>
+						<!--语言转换-->
+						<div class="switchlan" style="display:none">
+							<a href="#" style="height:25px;color:006699;font-size: 12px;" id="btn1" onclick="chtoen();"  tabindex="1" value="English">English</a>
+						</div>
+						<!--登录表-->
+						<div class="login_table1">
+							<table border="0" cellspacing="0" cellpadding="0" width="180px"  align="center">
+							    <tr>
+								<td colspan="2" >
+								<p align="center">
+							    <strong style="color: #EC5600;font-family: '宋体';font-size: 12px;" id="wlcath"></strong>
+						        </p>
+								</td>
+								</tr>
+								<tr>
+								<td colspan="2">&nbsp;</td>
+								</tr>
+								<tr>
+									<td  id="name" height="40px" align="center" width="40%"></td>
+									<td  align="left" >
+									<input type="text" name="username" maxlength="63" size="15"  value="" id="username" class="SLoginInput" tabindex="2">
+									</td>
+								</tr>
+								<tr>
+									<td id="pass" height="40px" align="center" width="40%"></td>
+									<td>
+									<input type="password" name="password" id="password" class="SLoginInput" tabindex="3" maxlength="63" size="15" value=""/>
+									</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+								</tr>
+								<tr >
+									<td align="center" >
+									<input type="button" class="protal_butt" id="offlineButton"  name="offlineButton" tabindex="5" class="loginButton" onclick="offline();" value=""  />
+									</td>
+									<td align="center" style="display:block">
+								          <input type="button" class="protal_butt" id="cancelButton"  name="cancelButton" tabindex="6" class="loginButton" onclick="cancel();"" value="" />
+								
+									</td>
+								</tr>
+								<tr>
+									<td colspan="2" align="left" ></td>
+								</tr>
+								<input type="hidden" name="lang" value="" id="lan">
+								<input type="hidden" name="signname" value="Red-Giant">
+								<tr>
+									<td>&nbsp;</td>
+								</tr>
+							</table>
+							</div>		
+					</form>
+				</div>
+				<!--链接-->
+				<div class="shadow">
+                    <table>
+					<tr>
+					<td id="gglabel" style="text-align:left"></td>
+					</tr>
+					<tr >
+					<td id="ggtxt" style="text-align:left" ></td>
+					</tr>
+					</table>                  
+					
+				</div>
+			</div>
+			
+		</div>
+	</body>
+</html>
